@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oxygène Café · Mahdia</title>
+<meta name="description" content="Oxygène Café, zone touristique de Mahdia. Café, chicha, cuisine, espace climatisé et familial. Ouvert jusqu'à 1h du matin.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/600-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-sans@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-sans@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-sans@5/700.css">
+<style>
+  :root{
+    --sea:#0e4c63; --sea-deep:#08303f; --lagoon:#3fa7b5; --foam:#e7f4f4;
+    --sand:#f6efe4; --sun:#e8a33d; --ink:#1c2a30; --muted:#5b6b71;
+    --radius:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--sand);line-height:1.6}
+  a{color:inherit}
+  h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.1}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* NAV */
+  nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s, box-shadow .3s}
+  nav.scrolled{background:rgba(8,48,63,.92);backdrop-filter:blur(10px);box-shadow:0 6px 30px rgba(0,0,0,.15)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{font-family:"Fraunces",serif;font-weight:700;font-size:1.5rem;color:#fff;text-decoration:none;letter-spacing:.5px}
+  .logo span{font-style:italic;font-weight:600;color:var(--sun)}
+  .links{display:flex;gap:28px;align-items:center}
+  .links a{color:#fff;text-decoration:none;font-weight:500;font-size:.95rem;opacity:.9}
+  .links a:hover{opacity:1}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .2s, box-shadow .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-sun{background:var(--sun);color:var(--sea-deep);box-shadow:0 8px 24px rgba(232,163,61,.35)}
+  .btn-ghost{border:2px solid rgba(255,255,255,.7);color:#fff}
+  .btn-sea{background:var(--sea);color:#fff}
+  .burger{display:none;background:none;border:0;color:#fff;font-size:1.8rem;cursor:pointer}
+
+  /* HERO */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;color:#fff;overflow:hidden;
+    background:linear-gradient(160deg,var(--sea-deep) 0%,var(--sea) 55%,var(--lagoon) 100%)}
+  .bubbles span{position:absolute;bottom:-80px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);animation:rise linear infinite}
+  @keyframes rise{to{transform:translateY(-115vh)}}
+  .waves{position:absolute;left:0;right:0;bottom:-1px;line-height:0}
+  .hero .wrap{position:relative;z-index:2;padding-top:90px;padding-bottom:120px}
+  .eyebrow{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.14);font-size:.85rem;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:22px}
+  .hero h1{font-size:clamp(3rem,9vw,6.5rem);font-weight:700;margin-bottom:18px}
+  .hero h1 em{font-style:italic;font-weight:600;color:var(--sun)}
+  .hero p.lead{font-size:clamp(1.1rem,2.2vw,1.35rem);max-width:560px;opacity:.92;margin-bottom:34px}
+  .cta{display:flex;flex-wrap:wrap;gap:14px}
+  .status{margin-top:34px;display:flex;align-items:center;gap:10px;font-size:.95rem;opacity:.95}
+  .dot{width:10px;height:10px;border-radius:50%;background:#5ee28a;box-shadow:0 0 0 0 rgba(94,226,138,.7);animation:pulse 2s infinite}
+  .dot.closed{background:#ff8a7a;animation:none}
+  @keyframes pulse{70%{box-shadow:0 0 0 12px rgba(94,226,138,0)}100%{box-shadow:0 0 0 0 rgba(94,226,138,0)}}
+
+  /* SECTIONS */
+  section{padding:110px 0}
+  .kicker{color:var(--lagoon);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:.8rem;margin-bottom:12px}
+  h2{font-size:clamp(2.2rem,5vw,3.4rem);color:var(--sea-deep);margin-bottom:20px}
+  h2 em{font-style:italic;font-weight:600;color:var(--sea)}
+  .intro{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+  .intro p{color:var(--muted);font-size:1.1rem;margin-bottom:16px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+  .stat{background:#fff;border-radius:18px;padding:20px;text-align:center}
+  .stat b{display:block;font-family:"Fraunces",serif;font-size:2rem;color:var(--sea)}
+  .stat small{color:var(--muted)}
+  .cup{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 18%,var(--foam) 19% 100%);display:grid;place-items:center;position:relative}
+  .cup svg{width:62%}
+
+  .features{background:#fff}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:46px}
+  .card{background:var(--sand);border-radius:var(--radius);padding:32px 26px;transition:transform .25s}
+  .card:hover{transform:translateY(-6px)}
+  .card .ico{width:56px;height:56px;border-radius:16px;background:var(--sea);color:#fff;display:grid;place-items:center;font-size:1.6rem;margin-bottom:18px}
+  .card h3{font-size:1.35rem;color:var(--sea-deep);margin-bottom:8px}
+  .card p{color:var(--muted);font-size:.97rem}
+
+  /* MENU */
+  .menu-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:36px 0 30px}
+  .menu-tabs button{border:2px solid var(--sea);background:transparent;color:var(--sea);padding:10px 20px;border-radius:999px;font:600 .95rem "DM Sans",sans-serif;cursor:pointer;transition:.2s}
+  .menu-tabs button.active,.menu-tabs button:hover{background:var(--sea);color:#fff}
+  .menu-panel{display:none;grid-template-columns:repeat(2,1fr);gap:14px 50px}
+  .menu-panel.active{display:grid;animation:fade .4s}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}}
+  .item{display:flex;align-items:baseline;gap:10px;padding:14px 0;border-bottom:1px dashed #d3c9b8}
+  .item strong{font-weight:600}
+  .item span{color:var(--muted);font-size:.92rem}
+  .note{margin-top:24px;color:var(--muted);font-size:.9rem;font-style:italic}
+
+  /* REVIEWS */
+  .reviews{background:var(--sea-deep);color:#fff}
+  .reviews h2{color:#fff}.reviews h2 em{color:var(--sun)}
+  .rating{display:flex;align-items:center;gap:18px;margin-bottom:40px}
+  .rating .big{font-family:"Fraunces",serif;font-size:4rem;font-weight:700;color:var(--sun)}
+  .stars{color:var(--sun);font-size:1.3rem;letter-spacing:3px}
+  .quotes{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+  blockquote{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:32px}
+  blockquote p{font-family:"Fraunces",serif;font-size:1.2rem;font-style:italic;margin-bottom:18px}
+  blockquote cite{font-style:normal;opacity:.75;font-size:.92rem}
+  .tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+  .tags span{padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.1);font-size:.9rem}
+
+  /* CONTACT */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:40px}
+  .info{background:#fff;border-radius:var(--radius);padding:38px}
+  .row{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid #eee5d6}
+  .row:last-child{border:0}
+  .row .i{font-size:1.4rem;width:32px}
+  .row h4{font-size:.8rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--lagoon);margin-bottom:4px}
+  .row a{text-decoration:none;font-weight:600}
+  .row small{display:block;color:var(--muted);margin-top:4px}
+  .map{border-radius:var(--radius);overflow:hidden;background:linear-gradient(135deg,var(--lagoon),var(--sea));color:#fff;padding:38px;display:flex;flex-direction:column;justify-content:space-between;min-height:360px;position:relative}
+  .map h3{font-size:2rem;margin-bottom:10px}
+  .map .pin{font-size:4rem;animation:bob 2.4s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-10px)}}
+
+  footer{background:var(--sea-deep);color:rgba(255,255,255,.7);padding:40px 0;text-align:center;font-size:.9rem}
+  footer .logo{display:inline-block;margin-bottom:10px}
+
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s, transform .8s}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    .intro,.contact-grid,.quotes{grid-template-columns:1fr}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .menu-panel{grid-template-columns:1fr}
+    .cup{max-width:320px;margin:0 auto}
+    .links{position:fixed;top:72px;left:0;right:0;flex-direction:column;background:var(--sea-deep);padding:26px;gap:20px;display:none}
+    .links.open{display:flex}
+    .burger{display:block}
+  }
+  @media (max-width:560px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr}section{padding:80px 0}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="#accueil" class="logo">Oxygène <span>Café</span></a>
+    <div class="links" id="links">
+      <a href="#apropos">Le café</a>
+      <a href="#carte">La carte</a>
+      <a href="#avis">Avis</a>
+      <a href="#contact">Contact</a>
+      <a class="btn btn-sun" href="https://glovoapp.com/tn/fr/mahdia/oxygene-coffee-house-mdh" target="_blank" rel="noopener">Commander</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<header class="hero" id="accueil">
+  <div class="bubbles" id="bubbles"></div>
+  <div class="wrap">
+    <span class="eyebrow">Zone touristique · Mahdia</span>
+    <h1>Respirez,<br>vous êtes à <em>l'Oxygène</em>.</h1>
+    <p class="lead">Un café, une chicha, un bon repas entre amis ou en famille, dans un espace climatisé au cœur de la zone touristique de Mahdia.</p>
+    <div class="cta">
+      <a class="btn btn-sun" href="https://glovoapp.com/tn/fr/mahdia/oxygene-coffee-house-mdh" target="_blank" rel="noopener">Commander sur Glovo →</a>
+      <a class="btn btn-ghost" href="tel:+21626416564">Appeler · 26 416 564</a>
+    </div>
+    <div class="status"><span class="dot" id="dot"></span><span id="statusText">Ouvert jusqu'à 01h00</span></div>
+  </div>
+  <div class="waves">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none" style="width:100%;height:90px"><path fill="#f6efe4" d="M0,64 C240,120 480,0 720,48 C960,96 1200,24 1440,64 L1440,120 L0,120 Z"/></svg>
+  </div>
+</header>
+
+<section id="apropos">
+  <div class="wrap intro">
+    <div class="reveal">
+      <div class="kicker">Le café</div>
+      <h2>Un lieu pour <em>se poser</em></h2>
+      <p>Depuis 2017, l'Oxygène Café accueille les habitants de Mahdia comme les visiteurs de passage dans la zone touristique. On y vient pour un café le matin, un déjeuner, une chicha en soirée ou une longue discussion jusque tard dans la nuit.</p>
+      <p>Des formules pour tous les budgets, un accueil chaleureux et une salle climatisée pour profiter de l'été en toute fraîcheur.</p>
+      <div class="stats">
+        <div class="stat"><b>3,7★</b><small>291 avis Google</small></div>
+        <div class="stat"><b>01h</b><small>Fermeture</small></div>
+        <div class="stat"><b>430+</b><small>Photos partagées</small></div>
+      </div>
+    </div>
+    <div class="cup reveal" aria-hidden="true">
+      <svg viewBox="0 0 200 200" fill="none">
+        <path d="M78 52c-6-10 6-16 0-28M100 50c-6-10 6-16 0-28M122 52c-6-10 6-16 0-28" stroke="#3fa7b5" stroke-width="5" stroke-linecap="round">
+          <animate attributeName="opacity" values=".3;1;.3" dur="3s" repeatCount="indefinite"/>
+        </path>
+        <path d="M40 74h120l-12 76a20 20 0 0 1-20 17H72a20 20 0 0 1-20-17z" fill="#0e4c63"/>
+        <path d="M158 90h10a18 18 0 0 1 0 36h-14" stroke="#0e4c63" stroke-width="10" fill="none"/>
+        <ellipse cx="100" cy="76" rx="60" ry="9" fill="#8a5a2b"/>
+        <rect x="28" y="170" width="144" height="10" rx="5" fill="#e8a33d"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">Pourquoi l'Oxygène</div>
+      <h2>Tout ce qu'on <em>aime</em> ici</h2>
+    </div>
+    <div class="grid">
+      <div class="card reveal"><div class="ico">☕</div><h3>Café & boissons</h3><p>Expresso, capucin, thé à la menthe, jus frais : de quoi accompagner chaque moment de la journée.</p></div>
+      <div class="card reveal"><div class="ico">💨</div><h3>Chicha</h3><p>Un des incontournables de la maison, à savourer tranquillement en soirée.</p></div>
+      <div class="card reveal"><div class="ico">🍽️</div><h3>Cuisine</h3><p>Des plats généreux et des menus adaptés à tous les budgets.</p></div>
+      <div class="card reveal"><div class="ico">❄️</div><h3>Climatisé & familial</h3><p>Une salle fraîche et accueillante, idéale pour venir en famille ou entre amis.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="carte">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">La carte</div>
+      <h2>Notre <em>sélection</em></h2>
+    </div>
+    <div class="menu-tabs">
+      <button class="active" data-tab="cafes">Cafés</button>
+      <button data-tab="frais">Boissons fraîches</button>
+      <button data-tab="cuisine">Cuisine</button>
+      <button data-tab="chicha">Chicha</button>
+    </div>
+    <div class="menu-panel active" id="cafes">
+      <div class="item"><strong>Expresso</strong><span>court, serré</span></div>
+      <div class="item"><strong>Capucin</strong><span>expresso & mousse de lait</span></div>
+      <div class="item"><strong>Direct</strong><span>café au lait</span></div>
+      <div class="item"><strong>Café turc</strong><span>à l'ancienne</span></div>
+      <div class="item"><strong>Thé à la menthe</strong><span>avec ou sans pignons</span></div>
+      <div class="item"><strong>Cappuccino</strong><span>généreux et crémeux</span></div>
+    </div>
+    <div class="menu-panel" id="frais">
+      <div class="item"><strong>Citronnade</strong><span>maison</span></div>
+      <div class="item"><strong>Jus d'orange</strong><span>pressé</span></div>
+      <div class="item"><strong>Jus de fraise</strong><span>de saison</span></div>
+      <div class="item"><strong>Milkshakes</strong><span>parfums variés</span></div>
+      <div class="item"><strong>Mojito sans alcool</strong><span>menthe fraîche</span></div>
+      <div class="item"><strong>Eau & sodas</strong><span>bien frais</span></div>
+    </div>
+    <div class="menu-panel" id="cuisine">
+      <div class="item"><strong>Petit-déjeuner</strong><span>pour bien commencer</span></div>
+      <div class="item"><strong>Pizzas</strong><span>au choix</span></div>
+      <div class="item"><strong>Sandwichs & paninis</strong><span>chauds</span></div>
+      <div class="item"><strong>Plats du jour</strong><span>selon le marché</span></div>
+      <div class="item"><strong>Crêpes</strong><span>sucrées ou salées</span></div>
+      <div class="item"><strong>Desserts</strong><span>gourmands</span></div>
+    </div>
+    <div class="menu-panel" id="chicha">
+      <div class="item"><strong>Chicha classique</strong><span>pomme, raisin…</span></div>
+      <div class="item"><strong>Chicha fruitée</strong><span>mélanges maison</span></div>
+      <div class="item"><strong>Chicha menthe</strong><span>fraîcheur garantie</span></div>
+      <div class="item"><strong>Recharge</strong><span>sur demande</span></div>
+    </div>
+    <p class="note">Carte indicative : demandez la carte complète et les prix sur place ou consultez-la sur Glovo.</p>
+  </div>
+</section>
+
+<section class="reviews" id="avis">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker" style="color:var(--sun)">Ils en parlent</div>
+      <h2>Ce que disent <em>nos clients</em></h2>
+    </div>
+    <div class="rating reveal">
+      <div class="big">3,7</div>
+      <div><div class="stars">★★★★☆</div><div style="opacity:.8">291 avis sur Google</div></div>
+    </div>
+    <div class="quotes">
+      <blockquote class="reveal">
+        <p>« Des menus pour tous les budgets, bien reçu, chaleureusement, aimable, à l'écoute… c'est parfait ! »</p>
+        <cite>— Kalthum Sakka, Local Guide</cite>
+      </blockquote>
+      <blockquote class="reveal">
+        <p>« Meilleure adresse !! Meklaa bnina mesh normal. »</p>
+        <cite>— Nour Nasr, Local Guide</cite>
+      </blockquote>
+    </div>
+    <div class="tags reveal"><span>#chicha</span><span>#serveur</span><span>#famille</span><span>#climatisé</span></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">Nous trouver</div>
+      <h2>Passez nous <em>voir</em></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="info reveal">
+        <div class="row"><div class="i">📍</div><div><h4>Adresse</h4>G2FQ+G43, zone touristique, Mahdia, Tunisie</div></div>
+        <div class="row"><div class="i">🕐</div><div><h4>Horaires</h4>Tous les jours, jusqu'à 01h00<small>Horaires susceptibles de varier les jours fériés.</small></div></div>
+        <div class="row"><div class="i">📞</div><div><h4>Téléphone</h4><a href="tel:+21626416564">26 416 564</a></div></div>
+        <div class="row"><div class="i">📘</div><div><h4>Facebook</h4><a href="https://www.facebook.com/Oxygene.2017.Mahdia/" target="_blank" rel="noopener">Oxygene.2017.Mahdia</a></div></div>
+        <div class="row"><div class="i">🛵</div><div><h4>Livraison</h4><a href="https://glovoapp.com/tn/fr/mahdia/oxygene-coffee-house-mdh" target="_blank" rel="noopener">Commander sur Glovo</a></div></div>
+      </div>
+      <div class="map reveal">
+        <div class="pin">📍</div>
+        <div>
+          <h3>Zone touristique, Mahdia</h3>
+          <p style="opacity:.9;margin-bottom:22px">À deux pas des hôtels et de la plage.</p>
+          <a class="btn btn-sun" href="https://www.google.com/maps/search/?api=1&query=Oxyg%C3%A8ne+Caf%C3%A9+Mahdia" target="_blank" rel="noopener">Itinéraire Google Maps →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a href="#accueil" class="logo">Oxygène <span>Café</span></a>
+  <p>Zone touristique, Mahdia · 26 416 564</p>
+  <p style="margin-top:8px">© <span id="year"></span> Oxygène Café</p>
+</footer>
+
+<script>
+  // Nav au scroll
+  const nav=document.getElementById('nav');
+  addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
+  // Menu mobile
+  const links=document.getElementById('links');
+  document.getElementById('burger').onclick=()=>links.classList.toggle('open');
+  links.querySelectorAll('a').forEach(a=>a.onclick=()=>links.classList.remove('open'));
+  // Bulles d'oxygène
+  const b=document.getElementById('bubbles');
+  for(let i=0;i<18;i++){const s=document.createElement('span');const z=10+Math.random()*50;
+    s.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${10+Math.random()*14}s;animation-delay:${-Math.random()*20}s`;b.appendChild(s);}
+  // Onglets carte
+  document.querySelectorAll('.menu-tabs button').forEach(btn=>btn.onclick=()=>{
+    document.querySelectorAll('.menu-tabs button,.menu-panel').forEach(e=>e.classList.remove('active'));
+    btn.classList.add('active');document.getElementById(btn.dataset.tab).classList.add('active');});
+  // Animation d'apparition
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  // Statut ouvert/fermé (heure de Tunisie, fermeture à 1h ; heure d'ouverture supposée 7h)
+  const h=Number(new Intl.DateTimeFormat('fr-FR',{hour:'numeric',hour12:false,timeZone:'Africa/Tunis'}).format(new Date()));
+  const open=!(h>=1&&h<7);
+  if(!open){document.getElementById('dot').classList.add('closed');document.getElementById('statusText').textContent='Fermé pour le moment · réouverture le matin';}
+  document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
